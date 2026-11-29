@@ -13,8 +13,8 @@ naka-deploy na sa Hostinger na may `https://`, puwede itong i-install sa Android
 | Domain o subdomain | Domains → Subdomains (hal. `accounting.yourdomain.com`) |
 | HTTPS (SSL) | Security → **SSL**. Libre ito; kailangan para ma-install ang app sa cellphone |
 
-> Kung walang "Node.js" o "Web Apps" na mapipili sa plan, hindi kaya ng plan ang Node.js at
-> kailangan ng Business/Cloud plan o VPS. Lumalabas na may "Web Apps" sa hPanel mo, kaya dapat kaya.
+> Ang guide na ito ay para sa managed Web Apps sa Hostinger Business/Unlimited o Cloud.
+> MariaDB ang database engine sa mga plan na iyon. Iba ang setup kung VPS ang plan mo.
 
 ## 2. I-deploy ang Accounting
 
@@ -27,14 +27,15 @@ Websites → Web Apps → Create, at piliin ang **Node.js / Express**:
 
 | Setting | Ilagay |
 |---|---|
-| Source | **GitHub** → `Cmendoza11/xianfires-erp-group-project`, branch `main` (o i-upload ang ZIP ng folder) |
+| Source | **GitHub** → `Cmendoza11/xianfires-erp-group-project`, piliin ang branch na may Hostinger changes. Para sa ZIP upload, ilagay ang laman ng Accounting folder sa ZIP root at alisin ang `.env`, `node_modules`, local uploads, logs at database dumps. |
 | Root / application directory | `xianfires erp project` |
-| Node version | 20 o mas bago |
+| Node version | 24.x |
 | Install command | `npm install` |
 | Entry file / start command | `start-hosted.js` (o `npm run start:hosted`) |
 
-Ang `start-hosted.js` ang gumagawa ng mga table (ligtas ulitin), gumagawa ng unang admin, at nagsisimula
-ng server. Kaya hindi na kailangan ng terminal sa Hostinger.
+Ang `start-hosted.js` ay gumagamit ng database na ginawa mo sa hPanel. Ito ang gumagawa o
+nag-a-update ng mga table, gumagawa ng admin kung wala pa ang email, at nagsisimula ng server.
+Sa redeploy, mananatili ang password ng kasalukuyang admin.
 
 ### c. Environment variables
 Ilagay sa Environment variables ng Web App (huwag i-commit ang mga ito):
