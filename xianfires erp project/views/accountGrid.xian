@@ -67,7 +67,19 @@
                   <a href="{{ ledgerUrl }}" class="btn btn-link mr-3">Ledger</a>
                   {{#if @root.can.write}}
                   <a href="{{ editUrl }}" data-modal class="btn btn-link mr-3">Edit</a>
+                  {{#if inUse}}
+                  {{#if (eq status 1)}}
+                  <button type="button" class="btn btn-link" data-api-action="{{ updateApi }}" data-method="PATCH" data-payload='{"status":0}'
+                    data-confirm-heading="Deactivate {{ code }} - {{ name }}?" data-confirm-content="This account has journal entries, so it is kept for the books and cannot be deleted. Inactive accounts stay in every report but cannot be used in new entries."
+                    data-confirm-label="Deactivate" data-success-message="Account deactivated" data-success-redirect="reload">Deactivate</button>
+                  {{else}}
+                  <button type="button" class="btn btn-link" data-api-action="{{ updateApi }}" data-method="PATCH" data-payload='{"status":1}'
+                    data-confirm-heading="Activate {{ code }} - {{ name }}?" data-confirm-content="The account can be used in new entries again."
+                    data-confirm-label="Activate" data-success-message="Account activated" data-success-redirect="reload">Activate</button>
+                  {{/if}}
+                  {{else}}
                   <button type="button" class="btn btn-link" data-delete-account="{{ deleteApi }}" data-code="{{ code }}" data-name="{{ name }}">Delete</button>
+                  {{/if}}
                   {{/if}}
                 </td>
               </tr>
