@@ -1,0 +1,5 @@
+{{#if (eq adminUser.role "viewer")}}
+<div class="notice notice-info mb-5 text-sm no-print"><b>Read-only access (Viewer).</b> You can open every record and report, but you cannot add, change or delete anything. Ask an Administrator if you need more access.</div>
+{{else if (eq adminUser.role "accountant")}}
+<div class="notice notice-info mb-5 text-sm no-print"><b>Accountant access.</b> You can do all bookkeeping. Users, settings, period closing, backups and the audit log are for Administrators.</div>
+{{/if}}

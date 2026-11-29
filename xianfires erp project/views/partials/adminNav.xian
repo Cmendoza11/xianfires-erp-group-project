@@ -40,6 +40,7 @@
       <span class="panel-brand-title">DJ's ERP</span>
       <span class="panel-brand-sub">Accounting</span>
     </a>
+    {{#if adminUser}}<div class="panel-role">Signed in as <span class="role-badge role-{{ adminUser.role }}">{{ adminUser.roleLabel }}</span></div>{{/if}}
     <button type="button" class="nav-search" data-palette-open aria-label="Search pages and actions">
       <svg fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
       Search
