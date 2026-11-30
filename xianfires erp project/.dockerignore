@@ -8,7 +8,6 @@ docker/initdb
 npm-debug.log*
 *.log
 .git
-.claude
 .vscode
 Dockerfile
 docker-compose.yml

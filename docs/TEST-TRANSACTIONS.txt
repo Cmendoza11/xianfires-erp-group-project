@@ -7,7 +7,7 @@ PAALALA BAGO MAGSIMULA
   - Lahat ay CONNECTED sa DJs-ERP-Monitor.bat (4 of 4).
   - Totoong data ito. Kapag test lang, i-void/reverse pagkatapos.
   - Lagyan ng [x] ang bawat check na pumasa. Kapag may [ ] na hindi
-    pumasa, i-screenshot at ipadala kay CJ (o kay Claude: "check TC#").
+    pumasa, i-screenshot at ipadala kay CJ.
   - Ang mga pangalan at presyo ay ang totoong laman ng system ninyo.
 
   Sino ang gagawa:

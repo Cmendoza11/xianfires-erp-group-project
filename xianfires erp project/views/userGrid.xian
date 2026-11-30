@@ -44,11 +44,30 @@
         </div>
       </div>
       <div class="card">
-        <div class="card-header"><div class="card-title">Roles</div></div>
-        <div class="card-content">
-          <ul class="text-sm space-y-1">
-            {{#each roles}}<li><strong>{{ label }}</strong> — {{ description }}</li>{{/each}}
+        <div class="card-header">
+          <div class="card-title">Roles and permissions</div>
+          <p class="card-description">The server checks every page and every save against the role, so hiding a button is never the only protection.</p>
+        </div>
+        <div class="card-content overflow-x-auto">
+          <ul class="text-sm space-y-1 mb-4">
+            {{#each roles}}<li><span class="role-badge role-{{ value }}">{{ label }}</span> {{ description }}</li>{{/each}}
           </ul>
+          <table class="data-table">
+            <thead><tr><th>Area</th><th class="text-center">Administrator</th><th class="text-center">Accountant</th><th class="text-center">Viewer</th></tr></thead>
+            <tbody>
+              <tr><td>Dashboard, Enterprise Overview and every report</td><td class="text-center">View</td><td class="text-center">View</td><td class="text-center">View</td></tr>
+              <tr><td>Chart of accounts, customers and suppliers</td><td class="text-center">Full</td><td class="text-center">Full</td><td class="text-center">View only</td></tr>
+              <tr><td>Journal entries and reversals</td><td class="text-center">Full</td><td class="text-center">Full</td><td class="text-center">View only</td></tr>
+              <tr><td>Sales invoices, bills, payments and voids</td><td class="text-center">Full</td><td class="text-center">Full</td><td class="text-center">View only</td></tr>
+              <tr><td>Expense vouchers, fixed assets, budgets, payroll release</td><td class="text-center">Full</td><td class="text-center">Full</td><td class="text-center">View only</td></tr>
+              <tr><td>Bank reconciliation</td><td class="text-center">Full</td><td class="text-center">Full</td><td class="text-center">View only</td></tr>
+              <tr><td>Users and roles</td><td class="text-center">Full</td><td class="text-center">No access</td><td class="text-center">No access</td></tr>
+              <tr><td>Settings, security, ERP integration keys</td><td class="text-center">Full</td><td class="text-center">No access</td><td class="text-center">No access</td></tr>
+              <tr><td>Period closing and month locks</td><td class="text-center">Full</td><td class="text-center">No access</td><td class="text-center">No access</td></tr>
+              <tr><td>Backups, Recycle Bin and Audit Log</td><td class="text-center">Full</td><td class="text-center">No access</td><td class="text-center">No access</td></tr>
+              <tr><td>Change own password</td><td class="text-center">Yes</td><td class="text-center">Yes</td><td class="text-center">Yes</td></tr>
+            </tbody>
+          </table>
         </div>
       </div>
     </div>

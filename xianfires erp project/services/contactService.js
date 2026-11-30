@@ -25,6 +25,8 @@ function toContact(row) {
     status: Number(row.status),
     outstanding: Number(row.outstanding ?? 0),
     openDocuments: Number(row.open_documents ?? 0),
+    // A contact with invoices or bills can only be deactivated (the delete rule in deleteContact).
+    inUse: Number(row.documents ?? 0) > 0,
     editUrl: editUrl(row.type, row.uuid),
     updateApi: urls.updateContact(row.uuid),
     deleteApi: urls.deleteContact(row.uuid)
@@ -36,7 +38,8 @@ export async function listContacts(type, { includeInactive = true } = {}) {
   const rows = await sequelize.query(
     `SELECT c.*,
        COALESCE(SUM(CASE WHEN i.status = 'open' THEN i.total - i.amount_paid ELSE 0 END), 0) AS outstanding,
-       COALESCE(SUM(CASE WHEN i.status = 'open' THEN 1 ELSE 0 END), 0) AS open_documents
+       COALESCE(SUM(CASE WHEN i.status = 'open' THEN 1 ELSE 0 END), 0) AS open_documents,
+       COUNT(i.invoice_id) AS documents
      FROM contact c
      LEFT JOIN invoice i ON i.contact_id = c.contact_id
      WHERE c.type = ? AND c.deleted_at IS NULL ${includeInactive ? "" : "AND c.status = 1"}

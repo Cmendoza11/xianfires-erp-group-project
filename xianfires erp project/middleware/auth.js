@@ -46,6 +46,7 @@ export const loadAdminUser = async (req, res, next) => {
       email: user.email,
       fullName: user.full_name || user.email,
       initial: (user.full_name || user.email).charAt(0),
+      role: user.role,
       roleLabel: ROLE_LABELS[user.role] ?? user.role
     };
     // Views use these flags only to hide controls; the routes enforce the same rules.

@@ -20,7 +20,8 @@ export const CASH_FLOW_CATEGORIES = [
 const ACCOUNT_SQL = `
   SELECT a.*,
     COALESCE(SUM(l.debit), 0) AS total_debit,
-    COALESCE(SUM(l.credit), 0) AS total_credit
+    COALESCE(SUM(l.credit), 0) AS total_credit,
+    COUNT(l.accounting_journal_line_id) AS line_count
   FROM accounting_account a
   LEFT JOIN accounting_journal_line l ON l.account_id = a.accounting_account_id
 `;
@@ -46,6 +47,8 @@ export function toAccount(row) {
     totalDebit,
     totalCredit,
     balance: row.normal_balance === "debit" ? totalDebit - totalCredit : totalCredit - totalDebit,
+    // An account with journal lines can only be deactivated (the delete rule in deleteAccount).
+    inUse: Number(row.line_count ?? 0) > 0,
     editUrl: urls.accountingAccountEdit(row.uuid),
     ledgerUrl: `${urls.reportGeneralLedger}?account=${row.uuid}`,
     updateApi: urls.updateAccountingAccount(row.uuid),

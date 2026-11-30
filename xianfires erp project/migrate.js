@@ -106,6 +106,17 @@ const toAccountRow = ([code, name, type, normal_balance, description]) =>
   ({ code, name, type, normal_balance, description });
 
 // One-time data steps; each runs only if its name is not yet recorded in the `migration` table.
+async function dropEntryTypeCheck() {
+  const [checks] = await sequelize.query(
+    "SELECT 1 FROM information_schema.TABLE_CONSTRAINTS WHERE CONSTRAINT_SCHEMA = DATABASE() AND TABLE_NAME = 'accounting_journal_entry' AND CONSTRAINT_NAME = 'ACCOUNTING_JOURNAL_ENTRY_TYPE_CHECK'"
+  );
+  if (checks.length === 0) return;
+
+  const [[{ version }]] = await sequelize.query("SELECT VERSION() AS version");
+  const drop = /MariaDB/i.test(version) ? "DROP CONSTRAINT" : "DROP CHECK";
+  await sequelize.query(`ALTER TABLE accounting_journal_entry ${drop} \`ACCOUNTING_JOURNAL_ENTRY_TYPE_CHECK\``);
+}
+
 const DATA_MIGRATIONS = [
   ["accounting-1.0.0-default-chart-of-accounts", async (transaction) => {
     await Account.bulkCreate(DEFAULT_ACCOUNTS.map(toAccountRow), { transaction, ignoreDuplicates: true });
@@ -162,12 +173,7 @@ const DATA_MIGRATIONS = [
       "ADD CONSTRAINT `FK_JOURNAL_LINE_RECONCILIATION` FOREIGN KEY (`cleared_reconciliation_id`) REFERENCES `bank_reconciliation` (`bank_reconciliation_id`) ON DELETE SET NULL ON UPDATE CASCADE"
     ]);
     // The entry type check gets new values; it is re-added with them after the data migrations.
-    const [checks] = await sequelize.query(
-      "SELECT 1 FROM information_schema.TABLE_CONSTRAINTS WHERE CONSTRAINT_SCHEMA = DATABASE() AND TABLE_NAME = 'accounting_journal_entry' AND CONSTRAINT_NAME = 'ACCOUNTING_JOURNAL_ENTRY_TYPE_CHECK'"
-    );
-    if (checks.length > 0) {
-      await sequelize.query("ALTER TABLE accounting_journal_entry DROP CHECK `ACCOUNTING_JOURNAL_ENTRY_TYPE_CHECK`");
-    }
+    await dropEntryTypeCheck();
 
     // Only the default accounts are classified, and only while they still carry their default names.
     const defaults = [
@@ -192,14 +198,7 @@ const DATA_MIGRATIONS = [
   }],
   // Expense vouchers and fixed assets post their own entry types; the check is re-added with them
   // after the data migrations. Their tables come from sequelize.sync().
-  ["accounting-1.5.0-vouchers-assets-budgets", async () => {
-    const [checks] = await sequelize.query(
-      "SELECT 1 FROM information_schema.TABLE_CONSTRAINTS WHERE CONSTRAINT_SCHEMA = DATABASE() AND TABLE_NAME = 'accounting_journal_entry' AND CONSTRAINT_NAME = 'ACCOUNTING_JOURNAL_ENTRY_TYPE_CHECK'"
-    );
-    if (checks.length > 0) {
-      await sequelize.query("ALTER TABLE accounting_journal_entry DROP CHECK `ACCOUNTING_JOURNAL_ENTRY_TYPE_CHECK`");
-    }
-  }],
+  ["accounting-1.5.0-vouchers-assets-budgets", dropEntryTypeCheck],
   // Soft delete (Recycle Bin) for master data, and receipt attachments on expense vouchers.
   ["accounting-1.6.0-soft-delete-and-receipts", async () => {
     for (const table of ["accounting_account", "contact", "admin_user", "fixed_asset"]) {
@@ -213,9 +212,9 @@ const DATA_MIGRATIONS = [
 ];
 
 const autoYes = process.argv.includes("--yes") || process.argv.includes("-y");
-const { createDb } = autoYes
-  ? { createDb: true }
-  : await inquirer.prompt([
+const { createDb } = process.argv.includes("--existing-db")
+  ? { createDb: false }
+  : autoYes ? { createDb: true } : await inquirer.prompt([
       { type: "confirm", name: "createDb", message: `Database '${dbConfig.database}' may not exist. Create it?`, default: true }
     ]);
 
@@ -224,11 +223,14 @@ try {
     const connection = await mysql.createConnection({
       host: dbConfig.host, port: dbConfig.port, user: dbConfig.user, password: dbConfig.password
     });
-    await connection.query(
-      `CREATE DATABASE IF NOT EXISTS \`${dbConfig.database.replace(/`/g, "")}\` CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci`
-    );
-    await connection.end();
-    console.log("✅ Database created (if it did not exist)");
+    try {
+      await connection.query(
+        `CREATE DATABASE IF NOT EXISTS \`${dbConfig.database.replace(/`/g, "")}\` CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci`
+      );
+      console.log("✅ Database created (if it did not exist)");
+    } finally {
+      await connection.end();
+    }
   }
 
   await sequelize.authenticate();

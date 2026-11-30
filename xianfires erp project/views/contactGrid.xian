@@ -49,9 +49,21 @@
                   {{#if @root.can.write}}
                   <a href="{{ editUrl }}" class="btn btn-link mr-3">Details</a>
                   <a href="{{ editUrl }}" data-modal class="btn btn-link mr-3">Edit</a>
+                  {{#if inUse}}
+                  {{#if (eq status 1)}}
+                  <button type="button" class="btn btn-link" data-api-action="{{ updateApi }}" data-method="PATCH" data-payload='{"status":0}'
+                    data-confirm-heading="Deactivate {{ name }}?" data-confirm-content="{{ name }} has invoices or bills, so the record is kept for the books and cannot be deleted. Inactive contacts stay in every report but cannot be picked for new documents."
+                    data-confirm-label="Deactivate" data-success-message="Deactivated" data-success-redirect="reload">Deactivate</button>
+                  {{else}}
+                  <button type="button" class="btn btn-link" data-api-action="{{ updateApi }}" data-method="PATCH" data-payload='{"status":1}'
+                    data-confirm-heading="Activate {{ name }}?" data-confirm-content="{{ name }} can be picked for new invoices or bills again."
+                    data-confirm-label="Activate" data-success-message="Activated" data-success-redirect="reload">Activate</button>
+                  {{/if}}
+                  {{else}}
                   <button type="button" class="btn btn-link" data-api-action="{{ deleteApi }}" data-method="DELETE"
-                    data-confirm-heading="Delete {{ name }}" data-confirm-content="The contact moves to the Recycle Bin, where an administrator can restore it. Contacts with invoices or bills cannot be deleted."
+                    data-confirm-heading="Delete {{ name }}" data-confirm-content="The contact moves to the Recycle Bin, where an administrator can restore it."
                     data-confirm-label="Delete" data-success-message="Deleted" data-success-redirect="reload">Delete</button>
+                  {{/if}}
                   {{/if}}
                 </td>
               </tr>

@@ -405,3 +405,12 @@ a.list-row:hover .list-row-title { text-decoration: underline; }
 .password-rules li.ok { color: var(--success-text); }
 .password-rules li.ok::before { content: "✓"; }
 .login-countdown { font-variant-numeric: tabular-nums; }
+
+/* Role badge in the header, so it is always clear which access level is signed in. */
+.role-badge { display: inline-flex; align-items: center; margin: 0 .25rem; padding: .125rem .5rem; border-radius: 9999px; font-size: .6875rem; font-weight: 700; letter-spacing: .02em; text-transform: uppercase; white-space: nowrap; border: 1px solid transparent; }
+.role-admin { background: rgba(250, 204, 21, .15); color: #facc15; border-color: rgba(250, 204, 21, .45); }
+.role-accountant { background: rgba(34, 197, 94, .15); color: #4ade80; border-color: rgba(74, 222, 128, .45); }
+.role-viewer { background: rgba(59, 130, 246, .15); color: #93c5fd; border-color: rgba(147, 197, 253, .45); }
+@media (max-width: 420px) { .role-badge { display: none; } }
+.panel-role { display: flex; align-items: center; gap: .25rem; margin: -.25rem 0 .75rem; padding: 0 .75rem; font-size: .75rem; color: var(--nav-muted, #a1a1aa); }
+.panel-role .role-badge { margin: 0; }

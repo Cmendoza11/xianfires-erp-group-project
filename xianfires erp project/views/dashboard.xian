@@ -8,7 +8,7 @@
       <section class="hero" aria-label="Welcome">
         <img src="/images/djs-logo.svg" alt="" aria-hidden="true" class="hero-watermark">
         <div class="min-w-0">
-          <p class="hero-eyebrow">{{#if adminUser}}Welcome back, {{ adminUser.fullName }}{{else}}Welcome back{{/if}}</p>
+          <p class="hero-eyebrow">{{#if adminUser}}Welcome back, {{ adminUser.fullName }} · {{ adminUser.roleLabel }}{{else}}Welcome back{{/if}}</p>
           <h1 class="hero-title">{{#if company}}{{ company }}{{else}}DJ's ERP · Accounting{{/if}}</h1>
           <p class="hero-sub">{{ fiscalYear }} · {{ period.from }} to {{ period.to }} · {{ currency }}{{#if lockDate}} · <span class="whitespace-nowrap">Books closed through {{ lockDate }}</span>{{/if}}</p>
         </div>
@@ -20,6 +20,7 @@
         </div>
         {{/if}}
       </section>
+      {{> roleNotice}}
 
       <section class="card metric-band" aria-label="Key figures">
         <div class="metric">

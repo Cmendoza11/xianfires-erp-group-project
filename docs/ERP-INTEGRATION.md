@@ -177,7 +177,7 @@ variables in `.env` (see `utils/erpSync.js` in POS, `services/accountingSync.js`
   the model.
 - New columns: add them to the model; each module's migrate/start-up adds missing columns
   (and missing ENUM values) without touching data. Accounting has its own migration steps (see its
-  `CLAUDE.md`).
+  `migrate.js`).
 - Never use `sync({ force: true })`, `TRUNCATE` or `DROP` on a real database.
   Procurement's `reset-db.js` / `seed-user-data.js` only touch `scm_*` tables and
   `test-all-flows.js` needs `--write-test-data`.

@@ -918,5 +918,39 @@
     });
   }
 
+  // Installable app: the service worker caches static files and shows an offline page (see public/sw.js).
+  if ("serviceWorker" in navigator && window.isSecureContext) {
+    navigator.serviceWorker.register("/sw.js").catch(() => {});
+
+    const install = document.querySelector("[data-app-install]");
+    if (install && !window.matchMedia("(display-mode: standalone)").matches && !navigator.standalone) {
+      const button = install.querySelector("[data-app-install-button]");
+      const help = install.querySelector("[data-app-install-help]");
+      let prompt;
+      install.hidden = false;
+
+      window.addEventListener("beforeinstallprompt", (event) => {
+        event.preventDefault();
+        prompt = event;
+        button.hidden = false;
+        help.hidden = true;
+      });
+      button.addEventListener("click", async () => {
+        if (!prompt) return;
+        const installPrompt = prompt;
+        prompt = null;
+        button.hidden = true;
+        help.hidden = false;
+        try {
+          const { outcome } = await installPrompt.prompt();
+          if (outcome === "accepted") install.hidden = true;
+        } catch {
+          help.open = true;
+        }
+      });
+      window.addEventListener("appinstalled", () => { install.hidden = true; });
+    }
+  }
+
   window.XF = XF;
 })();
