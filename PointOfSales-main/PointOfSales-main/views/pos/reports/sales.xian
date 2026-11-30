@@ -27,7 +27,7 @@
   </form>
 </section>
 
-<section class="grid grid-cols-2 gap-3 lg:grid-cols-4 xl:grid-cols-7">
+<section class="sales-summary grid grid-cols-2 gap-3 lg:grid-cols-4 xl:grid-cols-7">
   <div class="card p-4"><p class="text-[10px] font-bold uppercase tracking-wider text-stone-400">Total sales</p><p class="stat-value mt-1 text-lg">{{money summary.total}}</p></div>
   <div class="card p-4"><p class="text-[10px] font-bold uppercase tracking-wider text-stone-400">Transactions</p><p class="stat-value mt-1 text-lg">{{int summary.transactions}}</p></div>
   <div class="card p-4"><p class="text-[10px] font-bold uppercase tracking-wider text-stone-400">Average sale</p><p class="stat-value mt-1 text-lg">{{money summary.average}}</p></div>
