@@ -5,7 +5,7 @@ import { spawnSync } from "node:child_process";
 import { MODULES, ROOT, moduleDir } from "./erp-env.js";
 
 // route-cache.js is the XianFire scaffold's code generator; it is broken upstream and never loaded at runtime.
-const SKIP = new Set(["node_modules", ".git", ".claude", "docs", "route-cache.js"]);
+const SKIP = new Set(["node_modules", ".git", "docs", "route-cache.js"]);
 
 function jsFiles(dir) {
   const found = [];
