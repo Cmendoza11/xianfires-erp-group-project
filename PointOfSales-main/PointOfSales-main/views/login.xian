@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Sign In · DJs POS &amp; Inventory</title>
+  <script src="/theme.js"></script>
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -24,6 +25,9 @@
 <link rel="stylesheet" href="/theme.css" />
 </head>
 <body class="min-h-screen bg-cream text-stone-800">
+  <button type="button" class="theme-toggle theme-toggle-floating" data-theme-toggle aria-label="Switch to dark mode" title="Switch to dark mode">
+    <span aria-hidden="true" data-theme-icon>☾</span>
+  </button>
   <div class="grid min-h-screen lg:grid-cols-2">
     <div class="relative hidden flex-col justify-between overflow-hidden bg-charcoal p-12 text-white lg:flex">
       <div>

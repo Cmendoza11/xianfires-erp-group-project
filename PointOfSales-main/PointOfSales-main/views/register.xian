@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Create Account · DJs POS &amp; Inventory</title>
+  <script src="/theme.js"></script>
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -24,6 +25,9 @@
 <link rel="stylesheet" href="/theme.css" />
 </head>
 <body class="min-h-screen bg-cream text-stone-800">
+  <button type="button" class="theme-toggle theme-toggle-floating" data-theme-toggle aria-label="Switch to dark mode" title="Switch to dark mode">
+    <span aria-hidden="true" data-theme-icon>☾</span>
+  </button>
   <div class="mx-auto flex min-h-screen max-w-lg flex-col justify-center px-6 py-12">
     <div class="mb-8 flex items-center gap-3">
       <img src="/foodhub-logo.png" alt="DJs FoodHub logo" width="48" height="48" class="h-12 w-12 shrink-0 rounded-lg object-contain" />

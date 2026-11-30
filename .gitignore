@@ -7,3 +7,4 @@ storage/
 *.local.txt
 .env.*
 !.env.example
+/PointOfSales-main/PointOfSales-main/config/gcash-qr.jpeg

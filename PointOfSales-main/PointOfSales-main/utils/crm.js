@@ -19,11 +19,13 @@ const toPick = (c) => ({ customerId: c.customerId, name: c.name, contactNumber: 
 /** Active customers matching a name, mobile number or email. { customers, available } */
 export async function searchCustomers(term, limit = 10) {
   const q = String(term || "").trim();
-  if (q.length < 2 || !(await customersInstalled())) return { customers: [], available: true };
+  if (q.length === 1 || !(await customersInstalled())) return { customers: [], available: true };
   const max = Math.min(Math.max(Number(limit) || 10, 1), 25);
   try {
-    const body = await crm(`/api/customers/search?q=${encodeURIComponent(q)}&limit=${max}`);
-    const rows = Array.isArray(body?.data) ? body.data : [];
+    const body = await crm(q ? `/api/customers/search?q=${encodeURIComponent(q)}&limit=${max}`
+      : `/api/customers?limit=${max}`);
+    const rows = q ? body?.data : body?.data?.customers;
+    if (!Array.isArray(rows)) return { customers: [], available: false };
     return { customers: rows.filter((c) => c.status === "ACTIVE").map(toPick), available: true };
   } catch (error) {
     console.warn(`[crm] customer search unavailable: ${error.message}`);
@@ -53,6 +55,18 @@ export async function findCustomer(customerId, nameFromForm = null) {
 }
 
 const crmPost = (path, body) => peer("CRM", 3004, "POST", path, body);
+
+export async function listActivePromos() {
+  try {
+    const body = await crm("/api/promos");
+    if (Array.isArray(body?.data)) {
+      return body.data.filter((promo) => promo?.code).map(({ code, name }) => ({ code, name }));
+    }
+  } catch (error) {
+    console.warn(`[crm] promo list unavailable: ${error.message}`);
+  }
+  return null;
+}
 
 /**
  * Checks a Customer Logs promo code for this customer and subtotal.
